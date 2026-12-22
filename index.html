@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f8f9eb" id="themeColor" />
   <title>pnuts — المنيو الصحي</title>
-  <meta name="description" content="منيو برو دايت الصحي" />
+  <meta name="description" content="منيو pnuts الصحي" />
   <script>(function(){try{var t=localStorage.getItem("pd-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()</script>
   <style>
 @font-face{font-family:"ThmanyahSans";src:url("https://raw.githubusercontent.com/i1yasser7342-prog/menulink-menu-site/main/current/fonts/thmanyah/thmanyahsans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -211,6 +211,7 @@ body,.site-head,.search input,.tag-card,.face,.icon-btn,.tab{transition:backgrou
 .card:nth-child(4n+2) .media::before{background:linear-gradient(135deg,#939d4b 0%,#cddd84 50%,#939d4b 100%)}
 .card:nth-child(4n+3) .media::before{background:linear-gradient(135deg,#cddd84 0%,#f17539 55%,#d6dcf0 100%)}
 .card:nth-child(4n+4) .media::before{background:linear-gradient(135deg,#d6dcf0 0%,#939d4b 50%,#f17539 100%)}
+html,body{overflow-x:clip}
 html.no-pattern body::before{display:none}
 html.no-frame .media::before{display:none}
 .brand-logo{display:block;width:auto;max-width:180px;object-fit:contain}
@@ -337,7 +338,7 @@ html.no-pattern body::before,html.no-pattern footer::before{display:none}
         <div class="branches-menu" id="branchesMenu" hidden></div>
         <button class="icon-btn" type="button" id="searchToggle" aria-label="بحث" aria-expanded="false" aria-controls="searchWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
         <button class="icon-btn theme-btn" type="button" id="themeButton" aria-label="تبديل النمط الليلي والنهاري"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-        <button class="icon-btn" type="button" id="langButton" aria-label="تغيير اللغة">EN</button>
+        <button class="icon-btn" type="button" id="langButton" aria-label="تغيير اللغة" style="display:none">EN</button>
         <button class="icon-btn menu-btn" type="button" id="menuButton" aria-label="التصنيفات" aria-expanded="false">☰</button>
       </div>
       <div class="drawer" id="drawer" hidden></div>
@@ -672,7 +673,7 @@ function applyUI() {
     bannerImg.replaceWith(anchor); anchor.appendChild(bannerImg);
   }
   // buttons
-  if (UI.lang_show === false) $('langButton').style.display = 'none';
+  if (UI.lang_show === true) $('langButton').style.display = '';
   if (UI.lang_text) $('langButton').textContent = UI.lang_text;
   if (UI.theme_show === false) $('themeButton').style.display = 'none';
   if (UI.search_placeholder) $('search').placeholder = UI.search_placeholder;
