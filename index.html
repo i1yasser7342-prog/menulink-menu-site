@@ -833,7 +833,8 @@ Promise.all([loadMenu().catch(error => { console.warn(error); return []; }), loa
   applySite();
   applyUI();
   if (CALC_ON) { $('calcFab').hidden = false; if (UI.calc_text) $('calcFabText').textContent = UI.calc_text; if (UI.calc_text) $('calcTitle').textContent = UI.calc_text; renderFab(); }
-  const branches = Array.isArray(UI.branches) ? UI.branches.filter(b => b && b.name && b.url) : [];
+  const DEFAULT_BRANCHES=[{"name": "فرع السلامة", "url": "https://www.google.com/maps/search/?api=1&query=Pro+Diet&query_place_id=ChIJCb39fmKP6RURrlIcTTD_H0o"}, {"name": "فرع شارع الشيخ سليمان الراجحي", "url": "https://www.google.com/maps/search/?api=1&query=Pro+Diet&query_place_id=ChIJ5YwnegAn6hURzrIbrr-E0PA"}, {"name": "فرع قريش", "url": "https://www.google.com/maps/search/?api=1&query=Pro+Diet&query_place_id=ChIJE7ZCkMqP6RURLkyjR8UKETE"}]; // used until branches are saved from /admin
+  const branches = (Array.isArray(UI.branches) ? UI.branches : DEFAULT_BRANCHES).filter(b => b && b.name && b.url);
   if (branches.length) {
     $('branchesToggle').hidden = false;
     $('branchesMenu').innerHTML = branches.map(b => `<a href="${esc(b.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>${esc(b.name)}</span></a>`).join('');
