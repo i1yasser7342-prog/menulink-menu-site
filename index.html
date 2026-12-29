@@ -508,7 +508,7 @@ function dishHref(item) { return `#/i/${encodeURIComponent(item.id)}`; }
 function hasFacts(item) { return num(item.nutrition.calories) !== null; }
 function mediaHtml(item, lazy) {
   const image = item.image
-    ? `<img src="${esc(item.image)}" alt="${esc(item.name)}"${lazy ? ' loading="lazy"' : ''} decoding="async" width="400" height="500">`
+    ? `<img src="${esc(item.image)}" alt="${lazy ? '' : esc(item.name)}"${lazy ? ' loading="lazy"' : ''} decoding="async" width="400" height="500">`
     : `<div class="ph" aria-hidden="true">${esc(item.icon)}</div>`;
   return `${image}${item.badge ? `<span class="badge">${esc(item.badge)}</span>` : ''}`;
 }
